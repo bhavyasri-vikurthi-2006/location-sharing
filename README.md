@@ -40,11 +40,10 @@ trackmybus-location-sharing/
 1. In Supabase, open Project Settings -> API.
 2. Copy the Project URL.
 3. Copy the anon/public key.
-4. Copy `js/config.example.js` to `js/config.js` (if `js/config.js` does not already exist) and open `js/config.js`.
+4. Edit `js/config.js` (or copy `js/config.example.js` to `js/config.js` if missing).
 5. Replace the two placeholder strings with your Project URL and anon/public key.
 
-`js/config.js` is listed in `.gitignore` so your project credentials stay local.
-Never use the `service_role` key in frontend JavaScript.
+Only use the public `anon` (or `sb_publishable_...`) key in frontend JavaScript — never use the `service_role` key.
 
 ## Step 3 — Run on your computer
 
