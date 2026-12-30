@@ -1,0 +1,16 @@
+# Local Supabase configuration (contains your project URL and anon key)
+js/config.js
+
+# Environment files
+.env
+.env.*
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Dependencies (if added later)
+node_modules/

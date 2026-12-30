@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple, consent-based live location sharing prototype using OpenStreetMap.">
+  <title>Live Location | OSM Prototype</title>
+
+  <!-- Leaflet styles for the OpenStreetMap display -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">OPENSTREETMAP GPS DEMO</p>
+      <h1>Live Location</h1>
+      <p class="subtitle">A small, consent-based location-sharing prototype.</p>
+    </div>
+    <span class="project-tag">Prototype</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel control-panel">
+      <div class="tab-list" role="tablist" aria-label="Location options">
+        <button class="tab-button active" id="shareTab" type="button" role="tab" aria-selected="true"
+          aria-controls="sharePanel">Share my location</button>
+        <button class="tab-button" id="viewTab" type="button" role="tab" aria-selected="false"
+          aria-controls="viewPanel">View location</button>
+      </div>
+
+      <!-- Location sender -->
+      <section id="sharePanel" role="tabpanel" aria-labelledby="shareTab">
+        <h2>Share your location</h2>
+        <p class="help-text">
+          Your browser will ask for location permission. Sharing starts only after you press the button.
+          Keep this page open while sharing.
+        </p>
+
+        <label for="sessionLabel">Session label <span>(optional)</span></label>
+        <input id="sessionLabel" type="text" maxlength="40" placeholder="For example: Walk home">
+
+        <div class="button-row">
+          <button id="startSharingButton" class="button primary" type="button">Start sharing</button>
+          <button id="stopSharingButton" class="button danger" type="button" disabled>Stop sharing</button>
+        </div>
+
+        <p id="senderStatus" class="status-message" aria-live="polite">
+          Location is not being shared.
+        </p>
+
+        <div id="shareCodeCard" class="share-code-card hidden">
+          <p class="help-text">Share this code privately with the person you choose.</p>
+          <div class="share-code-row">
+            <strong id="shareCode">----------</strong>
+            <button id="copyCodeButton" class="button secondary" type="button">Copy code</button>
+          </div>
+          <p class="small-note">
+            Anyone with this code can view the active location. Stop sharing to end access.
+          </p>
+        </div>
+      </section>
+
+      <!-- Location viewer -->
+      <section id="viewPanel" class="hidden" role="tabpanel" aria-labelledby="viewTab">
+        <h2>View a shared location</h2>
+        <p class="help-text">
+          Enter the active sharing code provided by the person who is sharing their location.
+        </p>
+
+        <label for="viewCodeInput">Sharing code</label>
+        <input id="viewCodeInput" type="text" placeholder="Enter sharing code" autocomplete="off"
+          autocapitalize="characters" spellcheck="false">
+
+        <button id="connectButton" class="button primary full-width" type="button">View location</button>
+        <button id="disconnectButton" class="button secondary full-width hidden" type="button">Stop viewing</button>
+
+        <p id="viewerStatus" class="status-message" aria-live="polite">Not connected.</p>
+      </section>
+    </section>
+
+    <section class="panel map-panel">
+      <div class="map-header">
+        <div>
+          <h2>Map</h2>
+          <p id="mapDescription" class="help-text">A location marker will appear here after GPS is available.</p>
+        </div>
+        <span id="connectionIndicator" class="connection-indicator" title="No active location"></span>
+      </div>
+
+      <div id="map" aria-label="Map showing the shared location"></div>
+
+      <div class="location-details">
+        <div class="detail-item">
+          <span>Latitude</span>
+          <strong id="latitudeValue">—</strong>
+        </div>
+        <div class="detail-item">
+          <span>Longitude</span>
+          <strong id="longitudeValue">—</strong>
+        </div>
+        <div class="detail-item">
+          <span>Last update</span>
+          <strong id="lastUpdateValue">—</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Map data © OpenStreetMap contributors. Location sharing is controlled by the person sharing.
+  </footer>
+
+  <!-- Libraries are loaded before our application code. -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="">
+    </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Your public Supabase project settings -->
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
