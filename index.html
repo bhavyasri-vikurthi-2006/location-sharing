@@ -79,6 +79,26 @@
         <button id="disconnectButton" class="button secondary full-width hidden" type="button">Stop viewing</button>
 
         <p id="viewerStatus" class="status-message" aria-live="polite">Not connected.</p>
+
+        <div id="routeInfoCard" class="route-info-card hidden" aria-live="polite">
+          <div class="route-info-header">
+            <h3>Road route</h3>
+            <span id="routeStatusBadge" class="route-status-badge">Waiting</span>
+          </div>
+          <div class="route-metrics">
+            <div class="detail-item">
+              <span>Distance</span>
+              <strong id="routeDistanceValue">—</strong>
+            </div>
+            <div class="detail-item">
+              <span>Est. drive time</span>
+              <strong id="routeDurationValue">—</strong>
+            </div>
+          </div>
+          <p id="routeStatusMessage" class="small-note">
+            Waiting for your GPS and your friend's shared location.
+          </p>
+        </div>
       </section>
     </section>
 
@@ -92,6 +112,12 @@
       </div>
 
       <div id="map" aria-label="Map showing the shared location"></div>
+
+      <div id="mapLegend" class="map-legend hidden" aria-label="Map legend">
+        <span class="legend-item"><i class="legend-dot legend-viewer"></i>Your location</span>
+        <span class="legend-item"><i class="legend-dot legend-friend"></i>Friend's location</span>
+        <span class="legend-item"><i class="legend-line legend-route"></i>Road route</span>
+      </div>
 
       <div class="location-details">
         <div class="detail-item">

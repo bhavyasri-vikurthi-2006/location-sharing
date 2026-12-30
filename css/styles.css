@@ -228,6 +228,72 @@ input:focus {
   font-size: 11px;
 }
 
+.route-info-card {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid #dce7ff;
+  border-radius: 11px;
+  background: #f5f8ff;
+}
+
+.route-info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.route-info-header h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.route-status-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e5edff;
+  color: #2454b7;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.route-status-badge.active {
+  background: #e6f7ee;
+  color: #0e7a4b;
+}
+
+.route-status-badge.error {
+  background: #fee9e9;
+  color: #b42318;
+}
+
+.route-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.route-metrics .detail-item {
+  background: #ffffff;
+  border: 1px solid #e3e9f1;
+}
+
+.marker-dot {
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+}
+
+.marker-dot-viewer {
+  background: #2563eb;
+}
+
+.marker-dot-friend {
+  background: #dc2626;
+}
+
 .hidden {
   display: none !important;
 }
@@ -274,6 +340,47 @@ input:focus {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   padding-top: 14px;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 10px;
+  color: #536176;
+  font-size: 12px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-viewer {
+  background: #2563eb;
+}
+
+.legend-friend {
+  background: #dc2626;
+}
+
+.legend-line {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.legend-route {
+  background: #2563eb;
 }
 
 .detail-item {
